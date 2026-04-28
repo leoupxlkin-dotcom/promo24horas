@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promos 24 Horas | Promoções em tempo real</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}html{scroll-behavior:smooth}body{min-height:100vh;color:#fff;background:#050505;overflow-x:hidden}body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 72% 28%,rgba(255,92,0,.23),transparent 32%),radial-gradient(circle at 10% 8%,rgba(255,140,0,.12),transparent 26%);z-index:-1}a{color:inherit;text-decoration:none}
+    header{width:100%;padding:22px 4%;display:grid;grid-template-columns:300px 1fr 300px;gap:24px;align-items:center;background:#050505;border-bottom:1px solid rgba(255,120,0,.18);position:sticky;top:0;z-index:50}.logo{display:flex;align-items:center;gap:14px}.logo-icon{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#ffb000,#ff4d00);display:grid;place-items:center;color:#090909;font-size:34px;font-weight:900;box-shadow:0 0 30px rgba(255,92,0,.45);clip-path:polygon(12% 0,100% 0,82% 100%,0 100%)}.logo-main{font-size:32px;font-weight:900;font-style:italic;letter-spacing:-1px}.logo-main span{color:#ff6a00}.logo-sub{font-size:13px;color:#ddd;margin-top:8px;font-weight:700;letter-spacing:.8px}.header-search{height:58px;border-radius:999px;background:linear-gradient(180deg,#171717,#0a0a0a);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:14px;padding:0 24px;color:#aaa}.header-search span{font-size:28px;color:#fff}.header-search input{width:100%;background:transparent;border:none;outline:none;color:#fff;font-size:17px}.top-features{display:flex;justify-content:flex-end;gap:18px;color:#fff;font-size:14px}.top-feature{display:flex;align-items:center;gap:9px;border-left:1px solid rgba(255,255,255,.12);padding-left:18px}.top-feature:first-child{border-left:none}.top-feature b{color:#ff6a00;font-size:24px}.top-action{background:transparent;color:#fff;border-top:0;border-right:0;border-bottom:0;cursor:pointer;font:inherit}.top-action:hover{color:#ff8a00}
+    .hero{padding:70px 4% 30px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:linear-gradient(90deg,#050505 0%,#070707 42%,rgba(255,92,0,.08) 100%);position:relative;overflow:hidden}.hero::after{content:"";position:absolute;right:-120px;bottom:-180px;width:620px;height:420px;background:radial-gradient(circle,rgba(255,92,0,.42),transparent 65%);filter:blur(20px);z-index:0}.hero>*{position:relative;z-index:1}.hero-kicker{font-size:28px;letter-spacing:20px;font-weight:800;margin-bottom:6px}.hero h1{font-size:clamp(56px,7.4vw,118px);line-height:.85;font-weight:900;font-style:italic;letter-spacing:-4px;text-transform:uppercase;margin:0 0 20px}.white{text-shadow:0 8px 30px rgba(255,255,255,.18)}.orange{background:linear-gradient(180deg,#ffd000,#ff4d00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero-banner{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,92,0,.75);border-radius:18px;padding:15px 28px;font-size:20px;font-weight:900;background:rgba(0,0,0,.45);margin-bottom:34px}.hero-banner span{color:#ff6a00}.hero-benefits{display:flex;gap:36px;flex-wrap:wrap}.benefit{display:flex;align-items:center;gap:12px;color:#ddd;font-size:15px}.benefit b{display:block;color:#fff;font-size:17px}.benefit-icon{font-size:32px;color:#ff6a00}.hero-products{height:500px;position:relative}.hero-empty{max-width:420px;margin:80px auto 0;padding:30px;border-radius:26px;background:linear-gradient(180deg,#171717,#090909);border:1px solid rgba(255,111,0,.55);box-shadow:0 0 28px rgba(255,92,0,.25);text-align:center}.hero-empty h3{font-size:26px;margin-bottom:12px}.hero-empty p{color:#bbb;line-height:1.6;margin-bottom:18px}.hero-card{position:absolute;width:230px;min-height:330px;padding:18px;border-radius:22px;background:linear-gradient(180deg,#171717,#090909);border:2px solid rgba(255,111,0,.7);box-shadow:0 0 28px rgba(255,92,0,.45),0 28px 60px rgba(0,0,0,.6)}.hero-card.main{width:285px;min-height:390px;right:210px;top:0;z-index:3}.hero-card.left{right:440px;top:105px;transform:rotate(-5deg);z-index:2}.hero-card.right{right:0;top:112px;transform:rotate(7deg);z-index:1}.hero-discount{display:inline-block;background:#ff5c00;border-radius:10px;padding:7px 10px;font-weight:900;margin-bottom:14px}.hero-img{height:150px;display:grid;place-items:center;margin-bottom:12px}.hero-card.main .hero-img{height:190px}.hero-card h3{font-size:18px;margin-bottom:10px;font-weight:900;color:#fff;text-shadow:0 2px 8px #000,0 0 14px rgba(0,0,0,.9);background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.25));padding:8px 10px;border-radius:12px}.stars{color:#ffb000;margin-bottom:12px}.hero-price{font-size:22px;font-weight:900;color:#20d452}.hero-old{color:#888;text-decoration:line-through;margin-left:8px;font-size:15px}.hero-offer-btn{width:100%;margin-top:18px;border:none;border-radius:12px;padding:15px;background:linear-gradient(180deg,#ff8a00,#ff4d00);color:#fff;font-weight:900;font-size:17px;cursor:pointer}
+    .category-shell{margin:10px 4% 0;padding:22px 26px;border:1px solid rgba(255,255,255,.1);border-radius:26px;background:rgba(10,10,10,.86)}.categories{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.category{width:112px;height:112px;border-radius:50%;background:linear-gradient(180deg,#1b1b1b,#0c0c0c);border:1px solid rgba(255,255,255,.1);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;cursor:pointer;transition:.2s}.category span{font-size:34px;color:#ff7a00}.category.active,.category:hover{border-color:#ff6a00;box-shadow:0 0 26px rgba(255,92,0,.45);color:#ff8a00}.stats-bar{margin:14px 4% 50px;padding:18px 30px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:#080808;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.stat-item{display:flex;align-items:center;gap:14px;border-right:1px solid rgba(255,255,255,.12);padding-right:18px}.stat-item:last-child{border-right:none}.ico{font-size:34px;color:#ff6a00}.stat-item strong{display:block;font-size:20px}.stat-item small{color:#aaa;font-size:14px}
+    section{padding:70px 4%}.section-title{text-align:center;margin-bottom:36px}.section-title h2{font-size:42px}.section-title p{color:#aaa;margin-top:8px}.toolbar{display:grid;grid-template-columns:1fr 240px;gap:16px;margin-bottom:22px}.search-box,.store-filter,form input,.auth-form input{width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#111;color:#fff;outline:none}.store-filter option{color:#111}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:14px;border:none;cursor:pointer;font-weight:900;text-decoration:none}.btn-primary{background:linear-gradient(180deg,#ff9a00,#ff4d00);color:#fff}.btn-secondary{background:#161616;border:1px solid rgba(255,255,255,.14);color:#fff}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.product-card{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,#171717,#090909);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 55px rgba(0,0,0,.35)}.image{height:190px;background:#fff;display:grid;place-items:center}.image img{width:100%;height:100%;object-fit:contain;padding:12px}.product-content{padding:20px}.tag-hot,.badge-hot{position:absolute;top:14px;z-index:3;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:900}.tag-hot{left:14px;background:#ff4d00}.badge-hot{right:14px;background:#20d452;color:#050505}.store{color:#ff8a00;font-size:12px;font-weight:900;text-transform:uppercase;margin-bottom:8px}.product-content h3{font-size:20px;font-weight:900;line-height:1.25;color:#fff;text-shadow:0 2px 6px #000,0 0 14px rgba(0,0,0,.9);background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.28));padding:8px 10px;border-radius:12px;margin:8px 0}.rating{color:#ffb000;margin:10px 0}.sale-meta{display:flex;gap:8px;margin:10px 0;color:#ccc;font-size:12px}.sale-meta span{background:#121212;border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:7px 9px}.old-price{color:#777;text-decoration:line-through}.new-price{font-size:28px;color:#20d452;font-weight:900}.discount{display:inline-block;margin-top:6px;border-radius:999px;padding:6px 10px;background:rgba(255,92,0,.14);color:#ff8a00;font-weight:900}.countdown{font-size:12px;color:#ff6666;margin-top:7px}.coupon-row{display:flex;gap:10px;margin:14px 0}.coupon{flex:1;border:1px dashed rgba(255,138,0,.55);border-radius:12px;padding:10px;color:#ffd79a}.copy-btn{border:none;border-radius:12px;padding:10px;background:#222;color:#fff;font-weight:900;cursor:pointer}.copy-status{min-height:18px;color:#86efac;font-size:13px}.card-button{width:100%;margin-top:10px;font-size:17px;padding:16px;box-shadow:0 0 22px rgba(255,92,0,.35)}.conversion-note{color:#ffae00;font-weight:900;margin-top:8px;font-size:13px}.countdown{font-weight:900;background:rgba(255,92,0,.10);border:1px solid rgba(255,92,0,.25);padding:8px 10px;border-radius:12px;width:max-content}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.how-card{padding:28px;border-radius:24px;background:#0d0d0d;border:1px solid rgba(255,255,255,.1)}.number{font-size:38px;color:#ff8a00;font-weight:900}.how-card p{color:#ccc;line-height:1.6;margin-top:10px}.vip{text-align:center;background:#080808;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}.vip-box{max-width:780px;margin:auto}.vip h2{font-size:46px}.vip p{color:#ccc;margin:14px 0 26px}.vip form{display:flex;gap:10px;max-width:620px;margin:auto}.vip form input{flex:1}.auth-modal{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.76);backdrop-filter:blur(10px)}.auth-modal.active{display:flex}.auth-box{width:min(460px,100%);padding:28px;border-radius:26px;background:#111;border:1px solid rgba(255,255,255,.12);position:relative}.close-modal{position:absolute;right:16px;top:16px;width:36px;height:36px;border:none;border-radius:50%;background:#222;color:#fff;font-size:18px}.auth-box p{color:#ccc;margin:10px 0 18px}.ad-box{padding:18px;border-radius:18px;border:1px dashed rgba(255,138,0,.55);background:rgba(255,92,0,.1);color:#ffd79a;text-align:center;margin-bottom:14px}.auth-form{display:grid;gap:12px}.auth-message{color:#86efac;font-weight:800;min-height:18px}.admin-grid{display:grid;gap:12px}.admin-grid input,.admin-grid select{width:100%;padding:14px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#111;color:#fff;outline:none}.admin-grid select option{color:#111}.admin-grid .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-note{color:#ffd79a;font-size:13px;line-height:1.5}footer{padding:30px 4%;display:flex;justify-content:space-between;color:#aaa;border-top:1px solid rgba(255,255,255,.08)}footer strong{color:#fff}
+    @media(max-width:1050px){header{grid-template-columns:1fr;position:static}.top-features{justify-content:center}.hero{grid-template-columns:1fr}.hero-products{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.hero-card,.hero-card.main,.hero-card.left,.hero-card.right{position:relative;right:auto;top:auto;width:auto;min-height:auto;transform:none}.products,.how-grid,.stats-bar{grid-template-columns:1fr 1fr}}@media(max-width:700px){
+      header{padding:16px 4%;gap:14px}.logo{justify-content:center}.logo-icon{width:52px;height:52px;font-size:28px}.logo-main{font-size:26px}.logo-sub{font-size:11px;text-align:left}.top-features{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.top-feature{border-left:none;padding-left:0;font-size:13px}.header-search{display:none}
+      .hero{padding:28px 4% 18px;display:block;text-align:center}.hero-kicker{letter-spacing:7px;font-size:16px}.hero h1{font-size:44px;letter-spacing:-2px;margin-bottom:14px}.hero-banner{font-size:14px;padding:12px 14px;margin-bottom:18px}.hero-benefits{display:none}.hero-products{display:none}
+      .category-shell{margin:8px 3% 0;padding:12px;overflow-x:auto}.categories{justify-content:flex-start;flex-wrap:nowrap;gap:10px}.category{min-width:78px;width:78px;height:78px;font-size:11px}.category span{font-size:26px}
+      .stats-bar{grid-template-columns:1fr;margin:10px 3% 18px;padding:14px}.stat-item{border-right:none;padding-right:0}.stat-item strong{font-size:18px}
+      section{padding:28px 4%}.section-title{margin-bottom:18px}.section-title h2{font-size:28px}.section-title p{font-size:14px}.toolbar{grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+      .products{display:grid!important;grid-template-columns:1fr!important;gap:18px;max-height:none!important;overflow:visible!important}.product-card{display:block!important}.product-card{border-radius:20px}.image{height:170px}.product-content{padding:16px}.product-content h3{font-size:18px}.new-price{font-size:26px}.sale-meta{flex-wrap:wrap}.coupon-row{flex-direction:column}.coupon,.copy-btn{width:100%}.card-button{font-size:16px;padding:15px}.countdown{width:100%;text-align:center}
+      .how-grid{grid-template-columns:1fr}.vip form{flex-direction:column}footer{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><div class="logo-icon">P</div><div><div class="logo-main">PROMO<span>FLASH</span></div><div class="logo-sub">OFERTAS QUE ACABAM RÁPIDO!</div></div></div>
+    <div class="header-search"><span>⌕</span><input id="buscaTopo" type="text" placeholder="Buscar produtos..."></div>
+    <div class="top-features"><button class="top-feature top-action" id="compraSeguraBtn" type="button"><b>♢</b> Compra Segura</button><button class="top-feature top-action" id="minhaContaBtn" type="button"><b>♙</b> Minha Conta</button><button class="top-feature top-action" id="adminBtn" type="button" style="display:none;"><b>＋</b> Cadastro</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><div class="hero-kicker">AS MELHORES</div><h1><span class="white">PROMOÇÕES</span><br><span class="orange">24 HORAS</span></h1><div class="hero-banner">OFERTAS RELÂMPAGO COM <span>PREÇOS IMPERDÍVEIS</span> ⚡</div><div class="hero-benefits"><div class="benefit"><div class="benefit-icon">♢</div><div>COMPRA 100%<b>SEGURA</b></div></div><div class="benefit"><div class="benefit-icon">✪</div><div>MELHORES<b>MARCAS</b></div></div><div class="benefit"><div class="benefit-icon">▰</div><div>ENTREGA PARA<b>TODO BRASIL</b></div></div></div></div>
+      <div class="hero-products" id="destaquesInicio"><div class="hero-empty"><h3>🔥 Destaques aparecerão aqui</h3><p>Importe sua planilha para exibir automaticamente as melhores promoções no início.</p><button class="hero-offer-btn" id="verOfertasHero">VER OFERTAS ›</button></div></div>
+    </section>
+
+    <div class="category-shell"><div class="categories" id="categorias"><button class="category active" data-category="Todas"><span>🔥</span>Em Alta</button><button class="category" data-category="Eletrônicos"><span>📱</span>Celulares</button><button class="category" data-category="Games"><span>🎮</span>Games</button><button class="category" data-category="Eletrônicos"><span>🎧</span>Áudio</button><button class="category" data-category="Eletrônicos"><span>⌚</span>Smartwatches</button><button class="category" data-category="Casa"><span>🏠</span>Casa</button><button class="category" data-category="Eletrônicos"><span>🖥️</span>Eletrônicos</button><button class="category" data-category="Moda"><span>🏋️</span>Esportes</button><button class="category" data-category="Beleza"><span>🧴</span>Beleza</button></div></div>
+    <div class="stats-bar"><div class="stat-item"><div class="ico">🔥</div><div><strong id="totalOfertas">0</strong><small>OFERTAS ATIVAS</small></div></div><div class="stat-item"><div class="ico">⚡</div><div><strong>PROMOÇÕES</strong><small>ATUALIZADAS EM TEMPO REAL</small></div></div></div>
+    <section id="ofertas"><div class="section-title"><h2>Ofertas em destaque</h2><p>As melhores oportunidades selecionadas para você.</p></div><div class="toolbar"><input class="search-box" id="busca" type="text" placeholder="Buscar produto, loja ou categoria..."><select class="store-filter" id="filtroLoja"><option value="Todas">Todas as lojas</option></select></div><div class="products" id="listaProdutos"></div></section>
+    <section id="como-funciona"><div class="section-title"><h2>Como o Promos 24 Horas funciona</h2><p>Veja promoções, desbloqueie o cupom e vá direto para a loja.</p></div><div class="how-grid"><div class="how-card"><div class="number">01</div><h3>Encontre ofertas</h3><p>Navegue pelas promoções selecionadas.</p></div><div class="how-card"><div class="number">02</div><h3>Desbloqueie</h3><p>Assista ao anúncio e crie sua conta grátis.</p></div><div class="how-card"><div class="number">03</div><h3>Economize</h3><p>Pegue o cupom e acesse o link de afiliado.</p></div></div></section>
+    <section class="vip" id="vip"><div class="vip-box"><h2>Receba promoções antes de todo mundo</h2><p>Entre na lista VIP para receber ofertas relâmpago, cupons e achadinhos selecionados.</p><form id="vipForm"><input id="email" type="email" placeholder="Digite seu e-mail para receber ofertas" required><button class="btn btn-primary" type="submit">Cadastrar</button></form><p id="mensagem" style="margin-top:16px;color:#86efac;"></p></div></section>
+  </main>
+
+  <div class="auth-modal" id="authModal"><div class="auth-box"><button class="close-modal" type="button" id="fecharModalBtn">×</button><h3>Libere a promoção 🔥</h3><p>Para acessar o cupom ou ir direto para a loja, assista ao anúncio e crie sua conta grátis.</p><div class="ad-box" id="adBox">Espaço do anúncio — clique em assistir para liberar o cadastro.</div><form class="auth-form" id="authForm"><input id="authEmail" type="email" placeholder="Seu e-mail" required><input id="authSenha" type="password" placeholder="Crie uma senha" required minlength="4"><button class="btn btn-primary" type="button" id="assistirAnuncio">Assistir anúncio</button><button class="btn btn-secondary" type="submit" id="criarContaBtn" disabled>Criar conta e liberar</button><div class="auth-message" id="authMensagem"></div></form></div></div>
+  <div class="auth-modal" id="contaModal"><div class="auth-box"><button class="close-modal" type="button" id="fecharContaBtn">×</button><h3>Minha Conta 👤</h3><p id="contaStatus">Carregando...</p><div class="ad-box" id="contaEmailBox">Nenhuma conta encontrada.</div><div class="auth-form"><button class="btn btn-primary" type="button" id="criarContaHeaderBtn">Criar conta / Entrar</button><button class="btn btn-secondary" type="button" id="sairContaBtn">Sair da conta</button></div></div></div>
+  <div class="auth-modal" id="adminPanelModal"><div class="auth-box"><button class="close-modal" type="button" id="fecharAdminPanelBtn">×</button><h3>Importar promoções 📥</h3><p class="admin-note">Envie uma planilha (.xlsx ou .csv). Os produtos serão salvos no banco de dados.</p><div class="admin-grid"><input type="file" id="importFile" accept=".xlsx,.csv"><button class="btn btn-primary" type="button" id="importBtn">Importar planilha</button><div class="auth-message" id="importMensagem"></div></div></div></div>
+  <footer><p><strong>Promos 24 Horas</strong> © 2026</p><p>Promoções selecionadas. Alguns links podem gerar comissão.</p></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function(){
+      (function(){
+        const params=new URLSearchParams(window.location.search);
+        const u=params.get('u');
+        if(u){
+          let link='';
+          try{link=decodeURIComponent(u);}catch(e){link=u;}
+          link=String(link||'').trim();
+          if(link && !link.startsWith('http')) link='https://'+link;
+          if(link){
+            document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#050505;color:#fff;font-family:Arial;text-align:center"><div><h2>Redirecionando 🔥</h2><p>Abrindo promoção...</p></div></div>';
+            const botaoIr=document.createElement('button');
+            botaoIr.textContent='Ir agora';
+            botaoIr.style.cssText='margin-top:20px;padding:12px 20px;border:0;border-radius:10px;background:#ff6a00;color:#fff;font-weight:bold;cursor:pointer';
+            botaoIr.onclick=function(){window.location.href=link;};
+            document.body.querySelector('div div').appendChild(botaoIr);
+            setTimeout(function(){window.location.href=link;},600);
+            return;
+          }
+        }
+      })();
+
+      const SUPABASE_URL='https://vludoyopuslgktehrqlc.supabase.co';
+      const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZsdWRveW9wdXNsZ2t0ZWhycWxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMzY3NjcsImV4cCI6MjA5MjgxMjc2N30.bk-AJmRfmVRQQK5lgDGAnrz8jD99b1-TQVM2r_fe3iw';
+      const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+      const produtosPadrao=[];
+      const ADMIN_EMAIL='admin@promos24horas.com';
+      const ADMIN_SENHA='admin123';
+      let categoriaAtual='Todas', anuncioAssistido=false, linkPendente=null, produtos=[], produtosExibidos=[];
+      let conversaoInterval=null;
+      const $=id=>document.getElementById(id);
+      const escaparHtml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+      const usuarioLogado=()=>localStorage.getItem('promos24h_conta_liberada')==='true';
+      const adminLogado=()=>localStorage.getItem('promos24h_admin_logado')==='true';
+
+      async function carregarProdutosBanco(){
+        const {data,error}=await supabaseClient
+          .from('produtos')
+          .select('*')
+          .eq('ativo',true)
+          .order('compras',{ascending:false});
+
+        if(error){
+          console.warn('Erro ao carregar banco:',error);
+          return produtosPadrao;
+        }
+
+        return (data||[]).map(normalizarProduto);
+      }
+
+      function produtoParaBanco(p){
+        p=normalizarProduto(p);
+        return {
+          nome:p.nome,
+          loja:p.loja,
+          categoria:p.categoria,
+          preco_antigo:p.precoAntigo,
+          preco_atual:p.precoAtual,
+          desconto:p.desconto,
+          cupom:p.cupom,
+          imagem:p.imagem,
+          link:p.link,
+          compras:Number(p.compras)||0,
+          ativo:true,
+          quente:p.quente!==false
+        };
+      }
+      function filtrarProdutos(lista,busca,loja,categoria){
+        const t=(busca||'').trim().toLowerCase();
+        return lista.filter(p=>{
+          const cb=(p.nome||'').toLowerCase().includes(t)||(p.loja||'').toLowerCase().includes(t)||(p.categoria||'').toLowerCase().includes(t);
+          return cb&&(categoria==='Todas'||p.categoria===categoria)&&(loja==='Todas'||p.loja===loja);
+        });
+      }
+      function criarCard(p,i){
+        p=normalizarProduto(p);
+        const nome=escaparHtml(p.nome),loja=escaparHtml(p.loja),cupom=escaparHtml(p.cupom),img=escaparHtml(p.imagem),link=normalizarLink(p.link),logado=usuarioLogado();
+        const precoAntigo=p.precoAntigo?'<div class="old-price">De '+escaparHtml(p.precoAntigo)+'</div>':'';
+        const precoAtual=p.precoAtual?escaparHtml(p.precoAtual):'Preço indisponível';
+        const vendoAgora=(Number(p.compras)||0)+Math.floor(Math.random()*18)+7;
+        const compraramHoje=Math.max(Number(p.compras)||0,Math.floor(Math.random()*24)+3);
+        const tempoInicial=(Math.floor(Math.random()*18)+6)*60+Math.floor(Math.random()*60);
+        const linkEncoded=encodeURIComponent(link);
+        const redirectUrl=window.location.origin+window.location.pathname+'?u='+linkEncoded;
+        const acao=logado?'<a class="btn btn-primary card-button promo-link" href="'+redirectUrl+'">🔥 VER OFERTA AGORA</a>':'<button class="btn btn-primary card-button locked-action" type="button" data-produto-index="'+i+'">Liberar promoção 🔒</button>';
+        return '<div class="product-card">'+(p.quente?'<div class="tag-hot">🔥 Oferta quente</div>':'')+'<div class="badge-hot">Mais vendido</div><div class="image"><img src="'+img+'" alt="'+nome+'"></div><div class="product-content"><div class="store">'+loja+'</div><h3>'+nome+'</h3><div class="rating">★★★★★ Oferta verificada</div><div class="sale-meta"><span>👁️ <b class="watching" data-base="'+vendoAgora+'">'+vendoAgora+'</b> vendo agora</span><span>🛒 <b class="bought" data-base="'+compraramHoje+'">'+compraramHoje+'</b> compraram hoje</span></div>'+precoAntigo+'<div class="new-price">'+precoAtual+'</div><span class="discount">🔥 '+escaparHtml(p.desconto)+' HOJE</span><div class="conversion-note">⚡ Últimas unidades com esse preço</div><div class="countdown" data-seconds="'+tempoInicial+'">⏳ acaba em --:--</div><div class="coupon-row"><div class="coupon" id="cupom-'+i+'">'+(logado?'Cupom: '+cupom:'Cupom bloqueado 🔒')+'</div><button class="copy-btn" type="button" data-cupom="'+cupom+'" data-index="'+i+'">'+(logado?'Copiar':'Liberar')+'</button></div><div class="copy-status" id="status-cupom-'+i+'"></div>'+acao+'</div></div>';
+      }
+      function renderizarProdutos(){
+        const lista=$('listaProdutos');
+        if(!lista)return;
+        const busca=$('busca')?.value||'',loja=$('filtroLoja')?.value||'Todas';
+        produtosExibidos=filtrarProdutos(produtos,busca,loja,categoriaAtual).map(normalizarProduto);
+        lista.innerHTML=produtosExibidos.length?produtosExibidos.map(criarCard).join(''):'<p style="color:#aaa;grid-column:1/-1;text-align:center;">Nenhuma promoção cadastrada ainda.</p>';
+        iniciarConversaoDinamica();
+      }
+      function iniciarConversaoDinamica(){
+        if(conversaoInterval)clearInterval(conversaoInterval);
+        let tickCompras=0;
+        conversaoInterval=setInterval(function(){
+          document.querySelectorAll('.countdown').forEach(function(el){
+            let s=Number(el.dataset.seconds||0);
+            if(s<=0)s=(Math.floor(Math.random()*18)+6)*60+Math.floor(Math.random()*60);
+            s--;
+            el.dataset.seconds=s;
+            const m=String(Math.floor(s/60)).padStart(2,'0');
+            const sec=String(s%60).padStart(2,'0');
+            el.textContent='⏳ acaba em '+m+':'+sec;
+          });
+          document.querySelectorAll('.watching').forEach(function(el){
+            const base=Number(el.dataset.base||10);
+            const variacao=Math.floor(Math.random()*9)-4;
+            el.textContent=Math.max(3,base+variacao);
+          });
+          tickCompras++;
+          if(tickCompras>=12){
+            tickCompras=0;
+            document.querySelectorAll('.bought').forEach(function(el){
+              const atual=Number(el.textContent||el.dataset.base||0);
+              if(Math.random()>0.45)el.textContent=atual+1;
+            });
+          }
+        },1000);
+      }
+      function renderizarDestaquesInicio(){
+        const box=$('destaquesInicio');
+        if(!box)return;
+        const destaques=[...produtos].sort((a,b)=>(Number(b.compras)||0)-(Number(a.compras)||0)).slice(0,3);
+        if(!destaques.length){
+          box.innerHTML='<div class="hero-empty"><h3>🔥 Destaques aparecerão aqui</h3><p>Importe produtos reais pela área Cadastro para o início ficar limpo e profissional.</p><button class="hero-offer-btn" id="verOfertasHero2">VER OFERTAS ›</button></div>';
+          $('verOfertasHero2')?.addEventListener('click',()=>$('ofertas')?.scrollIntoView({behavior:'smooth'}));
+          return;
+        }
+        box.innerHTML=destaques.map(function(p,i){
+          p=normalizarProduto(p);
+          return '<div class="hero-card '+(i===1?'main':i===0?'left':'right')+'"><span class="hero-discount">'+escaparHtml(p.desconto||'OFERTA')+'</span><div class="hero-img"><img src="'+escaparHtml(p.imagem)+'" alt="'+escaparHtml(p.nome)+'" style="max-width:100%;max-height:100%;object-fit:contain"></div><h3>'+escaparHtml(p.nome)+'</h3><div class="stars">★★★★★ <small>'+(Number(p.compras)||0)+' compras</small></div><div><span class="hero-price">'+escaparHtml(p.precoAtual)+'</span><span class="hero-old">'+escaparHtml(p.precoAntigo)+'</span></div>'+(i===1?'<button class="hero-offer-btn" id="verOfertasHero2">VER OFERTA ›</button>':'')+'</div>';
+        }).join('');
+        $('verOfertasHero2')?.addEventListener('click',()=>$('ofertas')?.scrollIntoView({behavior:'smooth'}));
+      }
+      function atualizarFiltroLojas(){
+        const el=$('filtroLoja');
+        if(!el)return;
+        const atual=el.value;
+        const lojas=['Todas',...new Set(produtos.map(p=>p.loja).filter(Boolean))];
+        el.innerHTML=lojas.map(l=>'<option value="'+escaparHtml(l)+'">'+escaparHtml(l==='Todas'?'Todas as lojas':l)+'</option>').join('');
+        el.value=lojas.includes(atual)?atual:'Todas';
+      }
+      function atualizarStats(){const el=$('totalOfertas');if(el)el.textContent=produtos.length;}
+      function atualizarVisibilidadeAdmin(){const btn=$('adminBtn');if(btn)btn.style.display=adminLogado()?'inline-flex':'none';}
+      function abrirModal(link=null){
+        linkPendente=link;anuncioAssistido=false;$('authModal')?.classList.add('active');
+        if($('criarContaBtn'))$('criarContaBtn').disabled=true;
+        if($('authMensagem'))$('authMensagem').textContent='';
+        if($('adBox'))$('adBox').textContent='Espaço do anúncio — clique em assistir para liberar o cadastro.';
+      }
+      function fecharModal(){$('authModal')?.classList.remove('active');}
+      function normalizarLink(link){
+        link=String(link||'').trim();
+        if(!link||link==='#')return '';
+        if(!/^https?:\/\//i.test(link))link='https://'+link;
+        try{const url=new URL(link);if(!url.hostname.includes('.'))return '';return url.href;}catch{return '';}
+      }
+      function abrirLinkPromocao(link){
+        const linkOk=normalizarLink(link);
+        if(!linkOk){alert('Link inválido ou não cadastrado para esta promoção. Verifique a planilha.');return;}
+        const novaAba=window.open(linkOk,'_blank','noopener,noreferrer');
+        if(!novaAba)window.location.href=linkOk;
+      }
+      async function copiarCupom(cupom,index){
+        const status=$('status-cupom-'+index);
+        try{
+          if(!navigator.clipboard)throw new Error('clipboard bloqueado');
+          await navigator.clipboard.writeText(cupom);
+          if(status)status.textContent='Cupom '+cupom+' copiado com sucesso.';
+        }catch{
+          const el=$('cupom-'+index);
+          if(el){const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+          if(status)status.textContent='Cupom '+cupom+' selecionado para copiar.';
+        }
+      }
+      function abrirConta(){
+        const logado=usuarioLogado(),email=localStorage.getItem('promos24h_usuario_email')||'';
+        if($('contaStatus'))$('contaStatus').textContent=logado?'Você está logado e as promoções estão liberadas.':'Você ainda não criou uma conta.';
+        if($('contaEmailBox'))$('contaEmailBox').textContent=logado?'Conta: '+email:'Crie uma conta para liberar cupons e links das promoções.';
+        if($('sairContaBtn'))$('sairContaBtn').style.display=logado?'inline-flex':'none';
+        $('contaModal')?.classList.add('active');
+      }
+      function fecharConta(){$('contaModal')?.classList.remove('active');}
+      function sairConta(){localStorage.removeItem('promos24h_conta_liberada');localStorage.removeItem('promos24h_usuario_email');localStorage.removeItem('promos24h_admin_logado');atualizarVisibilidadeAdmin();fecharConta();renderizarProdutos();}
+      function abrirAdmin(){if(adminLogado())$('adminPanelModal')?.classList.add('active');}
+      function fecharAdminPanel(){$('adminPanelModal')?.classList.remove('active');}
+      function parseCsvLine(line){
+        const out=[];let cur='',inside=false;
+        for(let i=0;i<line.length;i++){
+          const ch=line[i],next=line[i+1];
+          if(ch==='"'&&inside&&next==='"'){cur+='"';i++;continue;}
+          if(ch==='"'){inside=!inside;continue;}
+          if(ch===','&&!inside){out.push(cur.trim());cur='';continue;}
+          cur+=ch;
+        }
+        out.push(cur.trim());return out;
+      }
+      function normalizarChave(chave){return String(chave||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
+      function valor(p,aliases){
+        for(const a of aliases){
+          const normalizada=normalizarChave(a);
+          const camel=normalizada.replace(/_([a-z0-9])/g,function(_,c){return c.toUpperCase();});
+          const possibilidades=[a,normalizada,camel];
+          for(const key of possibilidades){
+            if(p[key]!==undefined&&p[key]!==null&&String(p[key]).trim()!=='')return p[key];
+          }
+        }
+        return '';
+      }
+      function formatarPreco(v){
+        if(v===undefined||v===null||v==='')return '';
+        if(typeof v==='number')return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+        const s=String(v).trim();
+        if(!s.includes('R$')&&!s.includes(',')&&!isNaN(Number(s)))return Number(s).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+        return s;
+      }
+      function parseMoeda(v){
+        if(v===undefined||v===null||v==='')return null;
+        if(typeof v==='number')return v;
+        let s=String(v).trim();
+        s=s.split('R$').join('').split(' ').join('').split('%').join('');
+        s=s.replace(/[^0-9,.-]/g,'');
+        if(!s)return null;
+        if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');
+        else if(s.includes(','))s=s.replace(',','.');
+        const n=Number(s);
+        return Number.isFinite(n)?n:null;
+      }
+      function moedaBR(n){return Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+      function normalizarProduto(p){
+        const nome=valor(p,['nome','produto','nome_produto','titulo','título']);
+        const loja=valor(p,['loja','marketplace']);
+        const categoria=valor(p,['categoria','category']);
+        const precoAntigoBruto=valor(p,['precoAntigo','preco_antigo','preco original','preço original','valor_original','de']);
+        const precoAtualBruto=valor(p,['precoAtual','preco_atual','preço atual','preco promocional','preço promocional','valor_atual','por','preco','preço']);
+        const descontoBruto=valor(p,['desconto','desconto_produto','desconto do produto','off']);
+        const original=parseMoeda(precoAntigoBruto);
+        const descontoValor=parseMoeda(descontoBruto);
+        let atual=parseMoeda(precoAtualBruto);
+        let descontoTexto=String(descontoBruto||'').trim();
+        if((atual===null||!precoAtualBruto)&&original!==null&&descontoValor!==null){
+          if(Math.abs(descontoValor)>0&&Math.abs(descontoValor)<1){
+            atual=original-(original*Math.abs(descontoValor));
+            descontoTexto=Math.round(Math.abs(descontoValor)*100)+'% OFF';
+          }else{
+            atual=original-Math.abs(descontoValor);
+            descontoTexto=Math.round((Math.abs(descontoValor)/original)*100)+'% OFF';
+          }
+        }else if(descontoValor!==null&&Math.abs(descontoValor)>0&&Math.abs(descontoValor)<1){
+          descontoTexto=Math.round(Math.abs(descontoValor)*100)+'% OFF';
+        }
+        return {nome,loja,categoria,precoAntigo:precoAntigoBruto?formatarPreco(precoAntigoBruto):'',precoAtual:atual!==null?moedaBR(atual):formatarPreco(precoAtualBruto),desconto:descontoTexto||'OFERTA',cupom:valor(p,['cupom','codigo','código','codigo_cupom'])||'SEM CUPOM',imagem:valor(p,['imagem','image','foto','capa','link_imagem']),link:normalizarLink(valor(p,['link','link_afiliado','link afiliado','url','url_afiliado'])),compras:Number(valor(p,['compras','vendidos','cliques'])||0),ativo:valor(p,['ativo'])===false?false:true,quente:valor(p,['quente'])===false?false:true};
+      }
+      async function importarPlanilha(){
+        const fileInput=$('importFile'),msg=$('importMensagem');
+        if(!fileInput||!fileInput.files.length){if(msg)msg.textContent='Selecione um arquivo primeiro.';return;}
+        const file=fileInput.files[0];
+        try{
+          let dados=[];
+          const nome=file.name.toLowerCase();
+          if(nome.endsWith('.csv')){
+            const text=await file.text();
+            const lines=text.split(String.fromCharCode(10)).map(l=>l.split(String.fromCharCode(13)).join('')).filter(l=>l.trim());
+            const headers=parseCsvLine(lines[0]||'').map(h=>normalizarChave(h));
+            dados=lines.slice(1).map(line=>{
+              const cols=parseCsvLine(line),obj={};
+              headers.forEach((h,i)=>{obj[normalizarChave(h)]=cols[i]||'';});
+              return normalizarProduto(obj);
+            }).filter(p=>p.nome);
+          }else if(nome.endsWith('.xlsx')){
+            if(typeof XLSX==='undefined'){if(msg)msg.textContent='Biblioteca XLSX não carregada.';return;}
+            const data=await file.arrayBuffer();
+            const workbook=XLSX.read(data,{type:'array'});
+            const sheet=workbook.Sheets[workbook.SheetNames[0]];
+            dados=XLSX.utils.sheet_to_json(sheet).map(row=>{
+              const obj={};
+              Object.keys(row).forEach(k=>obj[normalizarChave(k)]=row[k]);
+              return normalizarProduto(obj);
+            }).filter(p=>p.nome);
+          }else{if(msg)msg.textContent='Formato não suportado. Use .csv ou .xlsx';return;}
+          if(!dados.length){if(msg)msg.textContent='Planilha vazia ou inválida.';return;}
+          const semLink=dados.filter(p=>!normalizarLink(p.link)).length;
+          dados=dados.map(p=>({...p,link:normalizarLink(p.link)}));
+          const dadosBanco=dados.map(produtoParaBanco);
+          const {error}=await supabaseClient.from('produtos').insert(dadosBanco);
+          if(error){
+            console.warn('Erro ao salvar no banco:',error);
+            if(msg)msg.textContent='Erro ao salvar no banco: '+(error.message||'verifique permissões e colunas.');
+            return;
+          }
+          produtos=await carregarProdutosBanco();
+          if(msg)msg.textContent='Importado com sucesso ('+dados.length+' produtos).'+(semLink?' Atenção: '+semLink+' produto(s) sem link válido.':'');
+          atualizarFiltroLojas();renderizarProdutos();renderizarDestaquesInicio();atualizarStats();
+        }catch(err){console.error(err);if(msg)msg.textContent='Erro ao ler o arquivo.';}
+      }
+      $('busca')?.addEventListener('input',renderizarProdutos);
+      const buscaTopoEl=$('buscaTopo'),buscaEl=$('busca');
+      if(buscaTopoEl&&buscaEl){buscaTopoEl.addEventListener('input',e=>{buscaEl.value=e.target.value;renderizarProdutos();});}
+      $('filtroLoja')?.addEventListener('change',renderizarProdutos);
+      $('verOfertasHero')?.addEventListener('click',()=>$('ofertas')?.scrollIntoView({behavior:'smooth'}));
+      $('fecharModalBtn')?.addEventListener('click',fecharModal);
+      $('minhaContaBtn')?.addEventListener('click',abrirConta);
+      $('fecharContaBtn')?.addEventListener('click',fecharConta);
+      $('sairContaBtn')?.addEventListener('click',sairConta);
+      $('criarContaHeaderBtn')?.addEventListener('click',()=>{fecharConta();abrirModal();});
+      $('adminBtn')?.addEventListener('click',abrirAdmin);
+      $('fecharAdminPanelBtn')?.addEventListener('click',fecharAdminPanel);
+      $('importBtn')?.addEventListener('click',importarPlanilha);
+      $('assistirAnuncio')?.addEventListener('click',()=>{anuncioAssistido=true;if($('criarContaBtn'))$('criarContaBtn').disabled=false;if($('adBox'))$('adBox').textContent='Anúncio assistido ✅ Agora crie sua conta para liberar a promoção.';});
+      $('authForm')?.addEventListener('submit',e=>{
+        e.preventDefault();
+        const email=$('authEmail')?.value.trim()||'',senha=$('authSenha')?.value.trim()||'',msg=$('authMensagem');
+        const tentativaAdmin=email===ADMIN_EMAIL&&senha===ADMIN_SENHA;
+        if(!anuncioAssistido&&!tentativaAdmin){if(msg)msg.textContent='Assista ao anúncio para liberar.';return;}
+        if(!email||senha.length<4){if(msg)msg.textContent='Digite e-mail e senha com pelo menos 4 caracteres.';return;}
+        localStorage.setItem('promos24h_conta_liberada','true');
+        localStorage.setItem('promos24h_usuario_email',email);
+        if(tentativaAdmin){localStorage.setItem('promos24h_admin_logado','true');atualizarVisibilidadeAdmin();if(msg)msg.textContent='Admin liberado! Abrindo cadastro...';setTimeout(()=>{fecharModal();renderizarProdutos();$('adminPanelModal')?.classList.add('active');},500);}else{localStorage.removeItem('promos24h_admin_logado');atualizarVisibilidadeAdmin();if(msg)msg.textContent='Conta criada! Promoções liberadas.';setTimeout(()=>{fecharModal();renderizarProdutos();if(linkPendente&&linkPendente!=='#')abrirLinkPromocao(linkPendente);},700);}
+      });
+      $('vipForm')?.addEventListener('submit',e=>{e.preventDefault();if($('mensagem'))$('mensagem').textContent='Pronto! Você entrou na lista VIP de promoções.';if($('email'))$('email').value='';});
+      $('listaProdutos')?.addEventListener('click',e=>{
+        const promoLink=e.target.closest('.promo-link');
+        if(promoLink){e.preventDefault();window.location.href=promoLink.href;return;}
+        const cup=e.target.closest('.copy-btn');
+        const botaoPromocao=e.target.closest('.locked-action');
+        if(cup){if(!usuarioLogado()){abrirModal();return;}copiarCupom(cup.dataset.cupom,cup.dataset.index);}
+        if(botaoPromocao){
+          const index=Number(botaoPromocao.dataset.produtoIndex);
+          const produto=produtosExibidos[index]?normalizarProduto(produtosExibidos[index]):null;
+          const linkProduto=produto?produto.link:'';
+          if(!usuarioLogado()){abrirModal(linkProduto);return;}
+          abrirLinkPromocao(linkProduto);
+        }
+      });
+      document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));b.classList.add('active');categoriaAtual=b.dataset.category||'Todas';renderizarProdutos();}));
+      function executarTestes(){
+        const mock=[{nome:'Smartphone Teste',loja:'Mercado Livre',categoria:'Eletrônicos'},{nome:'Air Fryer',loja:'Amazon',categoria:'Casa'}];
+        console.assert(filtrarProdutos(mock,'smartphone','Todas','Todas').length===1,'Busca smartphone retorna 1');
+        console.assert(filtrarProdutos(mock,'','Mercado Livre','Todas').length===1,'Mercado Livre retorna 1');
+        console.assert(filtrarProdutos(mock,'','Todas','Eletrônicos').length===1,'Eletrônicos retorna 1');
+        console.assert(escaparHtml('<script>')==='&lt;script&gt;','escape HTML funciona');
+        console.assert($('buscaTopo')!==null,'Busca do topo existe');
+        console.assert($('busca')!==null,'Busca da seção existe');
+        console.assert($('listaProdutos')!==null,'Lista de produtos existe');
+        console.assert(parseCsvLine('a,"b,c",d').length===3,'CSV com vírgula entre aspas funciona');
+        console.assert(normalizarChave('Preço Atual')==='preco_atual','Cabeçalho com acento e espaço normaliza corretamente');
+        console.assert(normalizarProduto({'preco_atual':99.9}).precoAtual.includes('99,90'),'Preço numérico vira moeda');
+        console.assert(normalizarProduto({'precoAtual':'R$ 99,90'}).precoAtual.includes('99,90'),'Produto salvo com precoAtual continua funcionando');
+        console.assert(normalizarProduto({'preco original':'R$234,91','desconto do produto':'-R$93,92'}).precoAtual.includes('140,99'),'Preço atual calculado por desconto em valor funciona');
+        console.assert(normalizarProduto({'link_afiliado':'https://teste.com'}).link==='https://teste.com','Link afiliado vira link do botão');
+        console.assert(normalizarProduto({'link':'https://teste.com'}).link==='https://teste.com','Produto salvo com link continua funcionando');
+        console.assert(normalizarProduto({'url':'teste.com'}).link==='https://teste.com/','URL simples vira link completo');
+        console.assert(normalizarLink('')==='','Link vazio é inválido');
+        console.assert(normalizarLink('shopee.com.br/produto').startsWith('https://'),'Link sem protocolo recebe https');
+        console.assert(typeof renderizarDestaquesInicio==='function','Destaques é função válida');
+      }
+      produtos=(await carregarProdutosBanco()).sort((a,b)=>(Number(b.compras)||0)-(Number(a.compras)||0));
+      atualizarFiltroLojas();renderizarProdutos();renderizarDestaquesInicio();atualizarStats();atualizarVisibilidadeAdmin();executarTestes();window.renderizarProdutos=renderizarProdutos;
+    });
+  </script>
+</body>
+</html>
